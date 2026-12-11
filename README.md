@@ -15,6 +15,8 @@ Reusable helpers for 3D geological modeling workflows.
 - Drillhole depth tables and traces in real coordinates, OMF v1 files written and read with no extra dependency, and DXF / OBJ /
   CSV export (`geomodeltools.drillholes`, `geomodeltools.omf_io`, `geomodeltools.export`, see below).
 - Contact orientation from outcrop traces, the rule of V's as a plane fit (`geomodeltools.contacts`, `docs/contact_orientation.md`).
+- Leapfrog Geo planned drillholes: any table of proposed holes written as the CSV Leapfrog's planned-drillhole import reads
+  (`write_leapfrog_planned`, `geomodeltools-planned`, see below).
 
 - Quick EDA and contact plots for numeric and categorical unit attributes (`quick_eda`,
   `categorical_eda`, `cat_vs_cat`, `contact_plot`; module `geomodeltools.contact_plots`, not to be confused with `geomodeltools.contacts`, the rule-of-V orientation), also from the command line.
@@ -258,6 +260,27 @@ s.traces()                             # one Polyline per hole
 (no X/Y/Z) a survey; hole id + X/Y/Z with one row per hole collars; hole id + depth a point table (depth points along the
 holes). A table joins a set when at least half its holes are in the set's collars and clearly more than in any other set's; a
 second survey table for a set is never taken silently.
+
+### Leapfrog planned drillholes
+
+Any table of proposed holes (any delimiter, encoding or decimal comma) written as Leapfrog Geo's planned-drillhole CSV:
+`Drillhole Name, Easting, Northing, Elevation, Azimuth, Dip, Lift Rate, Drift Rate, Distance, Extension, Target Depth, Comment`.
+The writer does not guess columns: give a mapping (columns already named as Leapfrog names them need none). Dips are written
+positive downwards (negative ones are flipped and reported), blank lift / drift / distance / extension become 0 / 0 / 10 / 0, rows
+with no collar, azimuth, dip or target depth are left out with the reason, and every other non-empty cell goes into `Comment` as
+a dict. Collars at the same place with different elevations are noted.
+
+```bash
+geomodeltools-planned plan.csv --inspect          # columns, sample values, a suggested mapping to review
+geomodeltools-planned plan.csv --map hole=Pozo x=Este y=Norte z=Cota azimuth=Az dip=Incl target=Largo -o plan_LFGEO.csv
+```
+
+```python
+from geomodeltools import read_table, write_leapfrog_planned
+df, _ = read_table("plan.csv")
+print(write_leapfrog_planned(df, {"hole": "Pozo", "x": "Este", "y": "Norte", "z": "Cota", "azimuth": "Az", "dip": "Incl",
+                                  "target": "Largo"}, "plan_LFGEO.csv", exclude=["Notas internas"]))
+```
 
 ## Basin base surfaces (`geomodeltools.basin`)
 

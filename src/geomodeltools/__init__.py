@@ -34,6 +34,7 @@ _LAZY = {
     "write_dxf": "export", "write_obj": "export", "write_csv": "export", "dxf_layer_name": "export",
     "latlon_to_xy": "collars", "block_model_bounds": "collars", "dem_for_block_model": "collars", "sample_dem_z": "collars",
     "collars_from_latlon": "collars", "z_on_surface": "collars", "surface_to_grid": "collars", "points_in_polygons": "sampling",
+    "write_leapfrog_planned": "planned", "planned_table": "planned", "suggest_mapping": "planned", "PlannedReport": "planned",
 }
 _EXTRA = {"geopandas": "geo", "shapely": "geo", "rasterio": "geo", "requests": "geo", "scipy": "plots", "matplotlib": "plots",
           "ezdxf": "dxf"}
