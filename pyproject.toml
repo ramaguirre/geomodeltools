@@ -36,6 +36,7 @@ dev = ["pytest>=7", "omf>=1.0.1,<2", "geopandas>=0.14", "shapely>=2.0", "rasteri
 geomodeltools-eda = "geomodeltools.cli:eda_main"
 geomodeltools-contact = "geomodeltools.cli:contact_main"
 geomodeltools-report = "geomodeltools.cli:report_main"
+geomodeltools-planned = "geomodeltools.planned:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
